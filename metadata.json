@@ -1,10 +1,10 @@
 {
-    "minecraft": "26.3",
+    "minecraft": "26.4",
     "mod": {
         "id": "alltheheads",
         "group": "fuzs.alltheheads",
         "name": "All The Heads",
-        "version": "26.3.3",
+        "version": "26.4.0",
         "authors": [
             "Fuzs"
         ],
