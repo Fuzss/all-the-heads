@@ -11,9 +11,8 @@ import fuzs.alltheheads.common.world.item.component.headtype.HeadType;
 import fuzs.alltheheads.common.world.level.block.MobHeadBlock;
 import fuzs.alltheheads.common.world.level.block.MobHeadSkullBlock;
 import fuzs.alltheheads.common.world.level.block.entity.MobHeadBlockEntity;
-import fuzs.puzzleslib.common.api.init.v3.registry.ContentRegistrationHelper;
-import fuzs.puzzleslib.common.api.init.v3.registry.RegistryManager;
-import fuzs.puzzleslib.common.api.init.v3.tags.TagFactory;
+import fuzs.puzzleslib.common.api.init.v4.ContentRegistrationHelper;
+import fuzs.puzzleslib.common.api.init.v4.registrar.RegistryManager;
 import fuzs.puzzleslib.common.api.util.v1.CommonHelper;
 import net.minecraft.core.Holder;
 import net.minecraft.core.Registry;
@@ -21,8 +20,6 @@ import net.minecraft.core.RegistryAccess;
 import net.minecraft.core.component.DataComponentType;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
-import net.minecraft.tags.ItemTags;
-import net.minecraft.tags.TagKey;
 import net.minecraft.util.context.ContextKeySet;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.item.*;
@@ -129,7 +126,7 @@ public class ModRegistry {
                     parameters.holders()
                             .lookupOrThrow(HEAD_REGISTRY_KEY)
                             .listElements()
-                            .filter((Holder.Reference<HeadType> holder) -> !holder.is(ModRegistry.VILLAGER_LIKE_HEAD_TYPE_TAG))
+                            .filter((Holder.Reference<HeadType> holder) -> !holder.is(ModTags.HeadTypes.VILLAGER_LIKE))
                             .map(MobHeadItem::createItem)
                             .forEach(output::accept);
                 };
@@ -143,31 +140,15 @@ public class ModRegistry {
                     itemDisplayParameters.holders()
                             .lookupOrThrow(HEAD_REGISTRY_KEY)
                             .listElements()
-                            .filter((Holder.Reference<HeadType> holder) -> holder.is(ModRegistry.VILLAGER_LIKE_HEAD_TYPE_TAG))
+                            .filter((Holder.Reference<HeadType> holder) -> holder.is(ModTags.HeadTypes.VILLAGER_LIKE))
                             .map(MobHeadItem::createItem)
                             .forEach(output::accept);
                 };
             },
             true);
 
-    static final TagFactory TAGS = TagFactory.make(AllTheHeads.MOD_ID);
-    public static final TagKey<HeadType> VILLAGER_LIKE_HEAD_TYPE_TAG = TAGS.registerTagKey(HEAD_REGISTRY_KEY,
-            "villager_like");
-
     public static void bootstrap() {
         ModLootTables.bootstrap();
-        REGISTRIES.bootstrapTag(ItemTags.SULFUR_CUBE_ARCHETYPE_REGULAR);
-        REGISTRIES.bootstrapTag(ItemTags.SULFUR_CUBE_ARCHETYPE_BOUNCY);
-        REGISTRIES.bootstrapTag(ItemTags.SULFUR_CUBE_ARCHETYPE_SLOW_BOUNCY);
-        REGISTRIES.bootstrapTag(ItemTags.SULFUR_CUBE_ARCHETYPE_SLOW_FLAT);
-        REGISTRIES.bootstrapTag(ItemTags.SULFUR_CUBE_ARCHETYPE_FAST_FLAT);
-        REGISTRIES.bootstrapTag(ItemTags.SULFUR_CUBE_ARCHETYPE_LIGHT);
-        REGISTRIES.bootstrapTag(ItemTags.SULFUR_CUBE_ARCHETYPE_FAST_SLIDING);
-        REGISTRIES.bootstrapTag(ItemTags.SULFUR_CUBE_ARCHETYPE_SLOW_SLIDING);
-        REGISTRIES.bootstrapTag(ItemTags.SULFUR_CUBE_ARCHETYPE_HIGH_RESISTANCE);
-        REGISTRIES.bootstrapTag(ItemTags.SULFUR_CUBE_ARCHETYPE_STICKY);
-        REGISTRIES.bootstrapTag(ItemTags.SULFUR_CUBE_ARCHETYPE_EXPLOSIVE);
-        REGISTRIES.bootstrapTag(ItemTags.SULFUR_CUBE_ARCHETYPE_HOT);
     }
 
     private static ItemStack createDisplayItemStack(ResourceKey<HeadType> key) {

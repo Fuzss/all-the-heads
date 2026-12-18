@@ -75,6 +75,11 @@ public final class Builder {
         return this;
     }
 
+    public Builder noteBlockSound(Optional<Holder<SoundEvent>> noteBlockSound) {
+        this.noteBlockSound = noteBlockSound;
+        return this;
+    }
+
     public Builder lootTable(ResourceKey<HeadType> resourceKey) {
         this.lootTable = Optional.of(ResourceKey.create(Registries.LOOT_TABLE,
                 resourceKey.identifier().withPrefix("entities/heads/")));

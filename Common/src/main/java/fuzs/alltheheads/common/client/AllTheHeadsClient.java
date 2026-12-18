@@ -1,6 +1,5 @@
 package fuzs.alltheheads.common.client;
 
-import fuzs.alltheheads.common.AllTheHeads;
 import fuzs.alltheheads.common.client.handler.CustomHeadLayerHandler;
 import fuzs.alltheheads.common.client.model.*;
 import fuzs.alltheheads.common.client.renderer.blockentity.MobHeadRenderer;
@@ -11,6 +10,7 @@ import fuzs.puzzleslib.common.api.client.core.v1.ClientModConstructor;
 import fuzs.puzzleslib.common.api.client.core.v1.context.*;
 import fuzs.puzzleslib.common.api.client.event.v1.renderer.AddLivingEntityRenderLayersCallback;
 import fuzs.puzzleslib.common.api.client.event.v1.renderer.ExtractEntityRenderStateCallback;
+import net.minecraft.client.core.registries.ClientRegistries;
 import net.minecraft.client.model.geom.EntityModelSet;
 import net.minecraft.client.model.geom.LayerDefinitions;
 import net.minecraft.client.model.geom.ModelLayers;
@@ -35,8 +35,11 @@ public class AllTheHeadsClient implements ClientModConstructor {
     }
 
     @Override
-    public void onRegisterBlockEntityRenderers(BlockEntityRenderersContext context) {
-        context.registerBlockEntityRenderer(ModRegistry.MOB_HEAD_BLOCK_ENTITY_TYPE.value(), MobHeadRenderer::new);
+    public void onRegisterBuiltInClientContent(BuiltInClientContentContext context) {
+        context.registerBlockEntityRenderer(ModRegistry.MOB_HEAD_BLOCK_ENTITY_TYPE, MobHeadRenderer::new);
+        context.register(ClientRegistries.SPECIAL_MODEL_RENDERER_TYPE,
+                "mob_head",
+                MobHeadSpecialRenderer.Unbaked.MAP_CODEC);
     }
 
     @Override
@@ -200,11 +203,6 @@ public class AllTheHeadsClient implements ClientModConstructor {
         context.registerSkullRenderer(ModRegistry.MOB_SKULL_BLOCK_TYPE,
                 DefaultPlayerSkin.getDefaultTexture(),
                 (EntityModelSet entityModelSet) -> new SkullModel(entityModelSet.bakeLayer(ModelLayers.PLAYER_HEAD)));
-    }
-
-    @Override
-    public void onRegisterItemModels(ItemModelsContext context) {
-        context.registerSpecialModelRenderer(AllTheHeads.id("mob_head"), MobHeadSpecialRenderer.Unbaked.MAP_CODEC);
     }
 
     @Override

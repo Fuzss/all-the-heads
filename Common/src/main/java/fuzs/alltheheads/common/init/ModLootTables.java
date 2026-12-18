@@ -32,11 +32,11 @@ public class ModLootTables {
         return registerLootTableInjection(entityType.getDefaultLootTable().orElseThrow());
     }
 
-    private static ResourceKey<LootTable> registerLootTableInjection(ResourceKey<LootTable> resourceKey) {
-        ResourceKey<LootTable> newResourceKey = ModRegistry.REGISTRIES.makeResourceKey(Registries.LOOT_TABLE,
-                "injections/" + resourceKey.identifier().toString().replace(':', '/'));
-        LOOT_TABLE_INJECTIONS.put(resourceKey.identifier(), newResourceKey);
-        return newResourceKey;
+    private static ResourceKey<LootTable> registerLootTableInjection(ResourceKey<LootTable> originalKey) {
+        ResourceKey<LootTable> updatedKey = ModRegistry.REGISTRIES.key(Registries.LOOT_TABLE,
+                "injections/" + originalKey.identifier().toString().replace(':', '/'));
+        LOOT_TABLE_INJECTIONS.put(originalKey.identifier(), updatedKey);
+        return updatedKey;
     }
 
     public static void onLootTableLoad(Identifier identifier, LootTable.Builder lootTable, HolderGetter.Provider registries) {

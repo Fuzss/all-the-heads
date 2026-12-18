@@ -165,6 +165,7 @@ public class ModEntityLootProvider extends AbstractLootSubProvider {
         registerDropChance(EquineHeadType.ZOMBIE_HORSE, 0.2F, 0.05F, builder::put);
         registerDropChance(EquineHeadType.DONKEY, 0.2F, 0.09F, builder::put);
         registerDropChance(MonsterHeadType.DROWNED, 0.05F, 0.02F, builder::put);
+        registerDropChance(MonsterHeadType.FROSTBITE, 0.05F, 0.02F, builder::put);
         registerDropChance(ChickenHeadType.TEMPERATE_CHICKEN, 0.01F, 0.001F, builder::put);
         registerDropChance(ChickenHeadType.WARM_CHICKEN, 0.01F, 0.001F, builder::put);
         registerDropChance(ChickenHeadType.COLD_CHICKEN, 0.01F, 0.001F, builder::put);

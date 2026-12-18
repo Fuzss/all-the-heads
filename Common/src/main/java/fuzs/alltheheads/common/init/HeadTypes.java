@@ -98,7 +98,7 @@ public class HeadTypes {
     }
 
     public static ResourceKey<HeadType> register(Identifier identifier) {
-        return ModRegistry.REGISTRIES.makeResourceKey(ModRegistry.HEAD_REGISTRY_KEY,
+        return ModRegistry.REGISTRIES.key(ModRegistry.HEAD_REGISTRY_KEY,
                 identifier.toString().replace(':', '/'));
     }
 

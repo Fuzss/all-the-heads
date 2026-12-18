@@ -17,13 +17,14 @@ import net.minecraft.advancements.triggers.Criterion;
 import net.minecraft.advancements.triggers.InventoryChangeTrigger;
 import net.minecraft.core.Holder;
 import net.minecraft.core.HolderGetter;
-import net.minecraft.core.RegistryAccess;
+import net.minecraft.core.HolderLookup;
 import net.minecraft.core.component.DataComponentExactPredicate;
 import net.minecraft.core.component.DataComponentInitializers;
 import net.minecraft.core.component.DataComponentMap;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
+import net.minecraft.data.registries.VanillaRegistries;
 import net.minecraft.data.worldgen.BootstrapContext;
 import net.minecraft.network.chat.CommonComponents;
 import net.minecraft.network.chat.Component;
@@ -130,13 +131,13 @@ public class ModAdvancementProvider extends AbstractAdvancementProvider {
                 })
                 .collect(Collectors.toMap(Holder.Reference::key, Function.identity()));
         ImmutableMap.Builder<EntityType<?>, Holder.Reference<Item>> spawnEggs = ImmutableMap.builder();
+        HolderLookup.Provider lookupProvider = VanillaRegistries.createWorldLookup();
         List<DataComponentInitializers.InitializerEntry<?>> initializers = BuiltInRegistries.DATA_COMPONENT_INITIALIZERS.initializers;
         for (DataComponentInitializers.InitializerEntry<?> initializer : initializers) {
             Holder.Reference<Item> item = spawnEggsByKey.get(initializer.key());
             if (item != null) {
                 DataComponentMap.Builder builder = DataComponentMap.builder();
-                // This is more or less safe to do here as spawn egg properties do not use the registry access.
-                initializer.run(builder, RegistryAccess.EMPTY);
+                initializer.run(builder, lookupProvider);
                 TypedEntityData<EntityType<?>> data = builder.build().get(DataComponents.ENTITY_DATA);
                 if (data != null) {
                     spawnEggs.put(data.type(), item);

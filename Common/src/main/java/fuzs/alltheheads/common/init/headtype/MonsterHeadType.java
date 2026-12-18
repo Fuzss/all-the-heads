@@ -26,6 +26,7 @@ public class MonsterHeadType {
     public static final ResourceKey<HeadType> DROWNED = register("drowned");
     public static final ResourceKey<HeadType> ENDERMAN = register("enderman");
     public static final ResourceKey<HeadType> ENDERMITE = register("endermite");
+    public static final ResourceKey<HeadType> FROSTBITE = register("frostbite");
     public static final ResourceKey<HeadType> GIANT = register("giant");
     public static final ResourceKey<HeadType> HUSK = register("husk");
     public static final ResourceKey<HeadType> PARCHED = register("parched");
@@ -87,6 +88,12 @@ public class MonsterHeadType {
                 .model(ModelType.ENDERMITE, Identifier.withDefaultNamespace("entity/endermite/endermite"))
                 .noteBlockSound(SoundEvents.ENDERMITE_AMBIENT)
                 .build(context, ENDERMITE);
+        HeadType.builder(EntityTypes.FROSTBITE)
+                .shape(8.0, 8.0, 8.0)
+                .model(ModelType.HUMANOID, Identifier.withDefaultNamespace("entity/zombie/frostbite"))
+                .model(ModelType.HUMANOID_OVERLAY, Identifier.withDefaultNamespace("entity/zombie/frostbite_outer_layer"))
+                .noteBlockSound(SoundEvents.FROSTBITE_AMBIENT)
+                .build(context, FROSTBITE);
         HeadType.builder(EntityTypes.GIANT)
                 .shape(8.0, 8.0, 8.0)
                 .scale(1.25)
@@ -158,6 +165,7 @@ public class MonsterHeadType {
         bootstrap(context, DROWNED, EntityTypes.DROWNED);
         bootstrap(context, ENDERMAN, EntityTypes.ENDERMAN);
         bootstrap(context, ENDERMITE, EntityTypes.ENDERMITE);
+        bootstrap(context, FROSTBITE, EntityTypes.FROSTBITE);
         bootstrap(context, GIANT, EntityTypes.GIANT);
         bootstrap(context, HUSK, EntityTypes.HUSK);
         bootstrap(context, PARCHED, EntityTypes.PARCHED);
@@ -179,6 +187,7 @@ public class MonsterHeadType {
         translationConsumer.accept(DROWNED, "Drowned Head");
         translationConsumer.accept(ENDERMAN, "Enderman Head");
         translationConsumer.accept(ENDERMITE, "Endermite Head");
+        translationConsumer.accept(FROSTBITE, "Frostbite Head");
         translationConsumer.accept(GIANT, "Giant Head");
         translationConsumer.accept(HUSK, "Husk Head");
         translationConsumer.accept(PARCHED, "Parched Head");

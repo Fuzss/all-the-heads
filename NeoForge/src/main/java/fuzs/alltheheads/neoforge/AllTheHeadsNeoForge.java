@@ -13,6 +13,7 @@ import fuzs.alltheheads.common.init.ModRegistry;
 import fuzs.puzzleslib.common.api.core.v1.ModConstructor;
 import fuzs.puzzleslib.neoforge.api.data.v3.core.DataProviderBuilder;
 import net.minecraft.core.registries.Registries;
+import net.minecraft.server.packs.PackType;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParamSets;
 import net.neoforged.fml.common.Mod;
 
@@ -29,7 +30,8 @@ public class AllTheHeadsNeoForge {
                 .addProvider(ModBlockTagsProvider::new,
                         ModItemTagsProvider::new,
                         ModHeadTypeTagsProvider::new,
-                        HeadTypesValidator::new)
+                        HeadTypesValidator::new);
+        DataProviderBuilder.ofBuiltIn(AllTheHeads.ADVANCEMENTS_ID, PackType.SERVER_DATA)
                 .addAdvancementProvider(ModAdvancementProvider::new);
     }
 }

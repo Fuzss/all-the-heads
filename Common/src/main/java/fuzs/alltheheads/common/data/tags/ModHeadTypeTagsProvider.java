@@ -2,6 +2,7 @@ package fuzs.alltheheads.common.data.tags;
 
 import fuzs.alltheheads.common.AllTheHeads;
 import fuzs.alltheheads.common.init.ModRegistry;
+import fuzs.alltheheads.common.init.ModTags;
 import fuzs.alltheheads.common.world.item.component.headtype.HeadType;
 import fuzs.puzzleslib.common.api.data.v3.core.DataProviderContext;
 import fuzs.puzzleslib.common.api.data.v3.tags.AbstractTagAppender;
@@ -25,13 +26,13 @@ public class ModHeadTypeTagsProvider extends AbstractTagsProvider<HeadType> {
 
     @Override
     public void addTags(HolderLookup.Provider context) {
-        AbstractTagAppender<HeadType> villagerLikeTagAppender = this.tag(ModRegistry.VILLAGER_LIKE_HEAD_TYPE_TAG);
+        AbstractTagAppender<HeadType> villagerLikeAppender = this.tag(ModTags.HeadTypes.VILLAGER_LIKE);
         context.lookupOrThrow(ModRegistry.HEAD_REGISTRY_KEY)
                 .listElements()
                 .forEach((Holder.Reference<HeadType> headType) -> {
                     Holder<EntityType<?>> holder = HeadType.entityType(headType.key());
                     if (holder.is(EntityTypeIds.VILLAGER) || holder.is(EntityTypeIds.ZOMBIE_VILLAGER)) {
-                        villagerLikeTagAppender.add(headType);
+                        villagerLikeAppender.add(headType);
                     }
                 });
         context.lookupOrThrow(ModRegistry.HEAD_REGISTRY_KEY)

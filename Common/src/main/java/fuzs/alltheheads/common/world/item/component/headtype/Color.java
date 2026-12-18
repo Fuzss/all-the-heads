@@ -6,10 +6,7 @@ import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import fuzs.alltheheads.common.AllTheHeads;
 import net.minecraft.resources.Identifier;
-import net.minecraft.util.ARGB;
-import net.minecraft.util.ExtraCodecs;
-import net.minecraft.util.Mth;
-import net.minecraft.util.Util;
+import net.minecraft.util.*;
 import net.minecraft.world.item.DyeColor;
 
 import java.util.Arrays;
@@ -61,7 +58,7 @@ public interface Color {
 
         @Override
         public int getColor(float tickCount) {
-            return this.dye.getTextureDiffuseColor();
+            return CommonColors.TEXTURE_TINT_COLORS.pick(this.dye);
         }
     }
 
@@ -93,11 +90,11 @@ public interface Color {
             if (color == DyeColor.WHITE) {
                 return -1644826;
             } else {
-                int i = color.getTextureDiffuseColor();
+                int tintColor = CommonColors.TEXTURE_TINT_COLORS.pick(color);
                 return ARGB.color(255,
-                        Mth.floor(ARGB.red(i) * brightness),
-                        Mth.floor(ARGB.green(i) * brightness),
-                        Mth.floor(ARGB.blue(i) * brightness));
+                        Mth.floor(ARGB.red(tintColor) * brightness),
+                        Mth.floor(ARGB.green(tintColor) * brightness),
+                        Mth.floor(ARGB.blue(tintColor) * brightness));
             }
         }
     }
