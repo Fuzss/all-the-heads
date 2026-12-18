@@ -1,0 +1,21 @@
+{
+  "custom_name": "minecraft.frostbite",
+  "entity_predicate": "alltheheads:entity/heads/minecraft/frostbite",
+  "loot_table": "alltheheads:entities/heads/minecraft/frostbite",
+  "models": [
+    {
+      "asset_id": "minecraft:entity/zombie/frostbite",
+      "model": "alltheheads:humanoid_head"
+    },
+    {
+      "asset_id": "minecraft:entity/zombie/frostbite_outer_layer",
+      "model": "alltheheads:humanoid_head/overlay"
+    }
+  ],
+  "note_block_sound": "minecraft:entity.frostbite.ambient",
+  "shape": {
+    "depth": 8.0,
+    "height": 8.0,
+    "width": 8.0
+  }
+}

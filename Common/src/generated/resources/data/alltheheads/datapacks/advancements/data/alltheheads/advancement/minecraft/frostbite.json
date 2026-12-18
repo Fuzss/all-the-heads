@@ -1,0 +1,36 @@
+{
+  "parent": "alltheheads:root/minecraft/frostbite",
+  "criteria": {
+    "minecraft/frostbite": {
+      "conditions": {
+        "items": [
+          {
+            "components": {
+              "alltheheads:head_type": "alltheheads:minecraft/frostbite"
+            },
+            "items": "alltheheads:mob_head"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": "",
+    "icon": {
+      "components": {
+        "alltheheads:head_type": "alltheheads:minecraft/frostbite"
+      },
+      "id": "alltheheads:mob_head"
+    },
+    "title": {
+      "translate": "block.alltheheads.mob_head.minecraft.frostbite"
+    }
+  },
+  "requirements": [
+    [
+      "minecraft/frostbite"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

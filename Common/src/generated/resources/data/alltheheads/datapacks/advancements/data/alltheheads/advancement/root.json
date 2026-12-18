@@ -689,6 +689,19 @@
       },
       "trigger": "minecraft:inventory_changed"
     },
+    "minecraft/frostbite": {
+      "conditions": {
+        "items": [
+          {
+            "components": {
+              "alltheheads:head_type": "alltheheads:minecraft/frostbite"
+            },
+            "items": "alltheheads:mob_head"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
     "minecraft/ghast": {
       "conditions": {
         "items": [
@@ -6348,6 +6361,9 @@
     ],
     [
       "minecraft/frog/warm"
+    ],
+    [
+      "minecraft/frostbite"
     ],
     [
       "minecraft/ghast"

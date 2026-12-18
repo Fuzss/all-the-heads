@@ -1,4 +1,4 @@
-// 26.3	2026-10-28T12:56:29.131546	alltheheads-global/Registries for world
+// 26.4	2026-12-18T20:08:16.208103	alltheheads-global/Registries for World (alltheheads[1]): [alltheheads]
 23e95eba47e76d24856c0e9f69dbbdd4be5ee4e9 data/alltheheads/alltheheads/head/minecraft/allay.json
 88b1ab59ed337f410e3a13d59da4d1b56c57cc8d data/alltheheads/alltheheads/head/minecraft/armadillo.json
 de747603f427377e6c7d49cb0c1b3939a4f20a69 data/alltheheads/alltheheads/head/minecraft/axolotl/blue.json
@@ -53,6 +53,7 @@ db85f5a2ecc0b1d6dd5bf25f2136028a66b781f2 data/alltheheads/alltheheads/head/minec
 a42393eb9026473fdff93e1d9fa04a049ee0ceee data/alltheheads/alltheheads/head/minecraft/frog/cold.json
 b9871324fefce8acc303eca8b0effdcf207f7a29 data/alltheheads/alltheheads/head/minecraft/frog/temperate.json
 980684bb09184363cc69c36dff5f8998bcc9ee9b data/alltheheads/alltheheads/head/minecraft/frog/warm.json
+ddf881aef95f2251b186857d3f77d5fdc3b35eed data/alltheheads/alltheheads/head/minecraft/frostbite.json
 8b4a2fa93816b87da49eb9cef8b96db2eb5f6f58 data/alltheheads/alltheheads/head/minecraft/ghast.json
 ec125207668ccb4aad7487f4c4fe93aed217ed85 data/alltheheads/alltheheads/head/minecraft/ghast/charging.json
 31dbc80bad6987b9f84431e113f3cb262b87c5e4 data/alltheheads/alltheheads/head/minecraft/giant.json

@@ -1,0 +1,33 @@
+{
+  "parent": "alltheheads:root",
+  "criteria": {
+    "minecraft/frostbite": {
+      "conditions": {
+        "items": [
+          {
+            "components": {
+              "alltheheads:head_type": "alltheheads:minecraft/frostbite"
+            },
+            "items": "alltheheads:mob_head"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": "",
+    "icon": {
+      "id": "minecraft:frostbite_spawn_egg"
+    },
+    "title": {
+      "translate": "entity.minecraft.frostbite"
+    }
+  },
+  "requirements": [
+    [
+      "minecraft/frostbite"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

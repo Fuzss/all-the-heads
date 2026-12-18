@@ -1,4 +1,4 @@
-// 26.3	2026-10-28T12:56:29.130707	alltheheads-global/Tags for alltheheads:head mod id vanilla
+// 26.4	2026-12-18T20:08:16.210496	alltheheads-global/Tags for alltheheads:head
 d4507b588828543da6d8fa05fc1f8acc0d8a369d data/alltheheads/tags/alltheheads/head/minecraft/entities/allay.json
 b8bf633f131f61621677f73a49f248f10a8a229d data/alltheheads/tags/alltheheads/head/minecraft/entities/armadillo.json
 578cfb648ac3d78ee877bb62ca697223d8e034d6 data/alltheheads/tags/alltheheads/head/minecraft/entities/axolotl.json
@@ -26,6 +26,7 @@ e0db19fdad687dcd1d4e351bb73b16637b14f48c data/alltheheads/tags/alltheheads/head/
 f100a809d836c25a8cc51a6d8ed032668000d362 data/alltheheads/tags/alltheheads/head/minecraft/entities/evoker.json
 417b4881f3d5c788be6b9b6f1e448284572f01e2 data/alltheheads/tags/alltheheads/head/minecraft/entities/fox.json
 b3e1a60675b2ef8b62854057db17cb80c005081a data/alltheheads/tags/alltheheads/head/minecraft/entities/frog.json
+5de1eafb349b0f10f5a350357efdfd4ad3478a4d data/alltheheads/tags/alltheheads/head/minecraft/entities/frostbite.json
 ea3873ea3ed4961ead4548d439ebd6b70959c748 data/alltheheads/tags/alltheheads/head/minecraft/entities/ghast.json
 e27387f7997a409b4cc3c114e7d7701d59ca216a data/alltheheads/tags/alltheheads/head/minecraft/entities/giant.json
 dd9788e6044e8dc55904d258471aea63ed7f4aef data/alltheheads/tags/alltheheads/head/minecraft/entities/glow_squid.json

@@ -1,0 +1,8 @@
+{
+  "alltheheads.configuration.option.alltheheads.common.toml.vanilla_head_drops": "Vanilla Head Drops",
+  "alltheheads.configuration.option.alltheheads.common.toml.vanilla_head_drops.button": "Edit",
+  "alltheheads.configuration.option.alltheheads.common.toml.vanilla_head_drops.tooltip": "§eDrop vanilla mob heads with the same rate as wither skeleton skulls.§r\n§6Default Value: true§r\n§eRequires Restart: World§r",
+  "alltheheads.configuration.section.alltheheads.common.toml": "%s Common Settings",
+  "alltheheads.configuration.section.alltheheads.common.toml.title": "%s Common Configuration",
+  "alltheheads.configuration.title": "%s Configuration"
+}
